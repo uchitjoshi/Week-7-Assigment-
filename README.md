@@ -1,167 +1,367 @@
-REST API
-A RESTful API for creating, viewing, updating, and deleting tasks. The
-application is built with Node.js, Express.js, and MongoDB
-using Mongoose.
-Project Overview
-This project provides backend services for a collaborative To-Do task
-management application. It allows users to manage tasks through HTTP
-requests and stores task information in a MongoDB database.
-Technologies Used
-- Node.js
-- Express.js
-- MongoDB
-- Mongoose
-- Postman
-- dotenv
-- Nodemon
-Project Structure
+# 🚀 Collaborative To-Do REST API
+
+<p align="center">
+
+  **A RESTful API for Managing and Organizing Tasks**
+
+  Built with Node.js, Express.js, MongoDB, and Mongoose.
+
+</p>
+
+<p align="center">
+
+  ![Node.js](https://img.shields.io/badge/Node.js-Backend-green?logo=node.js)
+  ![Express](https://img.shields.io/badge/Express.js-Framework-black?logo=express)
+  ![MongoDB](https://img.shields.io/badge/MongoDB-Database-green?logo=mongodb)
+  ![Mongoose](https://img.shields.io/badge/Mongoose-ODM-red)
+  ![Postman](https://img.shields.io/badge/Postman-API%20Testing-orange?logo=postman)
+
+</p>
+
+---
+
+## 📌 Project Overview
+
+The **Collaborative To-Do REST API** is a backend application developed to manage tasks using RESTful API principles. It allows users to create, view, update, and delete tasks while storing task information in a MongoDB database.
+
+The application is developed using Node.js and Express.js, with Mongoose handling database operations and task validation. Postman is used to test the API endpoints and verify their responses.
+
+## ✨ Features
+
+- **Create Tasks:** Add new tasks with a title, description, and completion status.
+- **View All Tasks:** Retrieve all tasks stored in the database.
+- **View Single Task:** Retrieve a specific task using its unique ID.
+- **Update Tasks:** Modify existing task information using PUT and PATCH.
+- **Delete Tasks:** Remove tasks from the database.
+- **Filter Tasks:** Retrieve completed or incomplete tasks.
+- **Data Validation:** Validate task information before saving it.
+- **Error Handling:** Handle invalid requests, missing tasks, and unexpected server errors.
+- **Database Integration:** Store task information permanently in MongoDB.
+
+## 🛠️ Technologies Used
+
+| Technology | Purpose |
+|---|---|
+| Node.js | JavaScript runtime for the backend |
+| Express.js | Framework for creating REST API routes |
+| MongoDB | Database for storing task information |
+| Mongoose | Database connection, schema, and validation |
+| Postman | Testing API requests and responses |
+| dotenv | Managing environment variables |
+| Nodemon | Automatically restarting the server during development |
+
+## 📂 Project Structure
+
+```text
 Collaborative-TodoAPI/
+│
 ├── config/
 │   └── db.js
+│
 ├── controllers/
 │   └── taskController.js
+│
 ├── middleware/
 │   └── errorMiddleware.js
+│
 ├── models/
 │   └── Task.js
+│
 ├── routes/
 │   └── taskRoutes.js
+│
 ├── .env
 ├── .gitignore
 ├── api.http
 ├── package.json
+├── package-lock.json
+├── README.md
 └── server.js
-Requirements
-Before running the project, make sure the following are installed:
-- Node.js
-- MongoDB Community
-  Server
-- MongoDB Compass
-  (optional, for viewing database records)
-- Postman (for testing API
-  requests)
-Installation and Setup
-1. Open the project folder in VS Code or a terminal.
-2. Install the project dependencies:
-   npm install
-3. Create a .env file in the project root directory and add:
-   PORT=5000
-   MONGO_URI=mongodb://127.0.0.1:27017/collaborative_todo
-4. Make sure the MongoDB server is running on your computer.
-5. Start the application:
-   npm run dev
-   If the project does not have a development script, use the start
-   command defined in package.json.
-6. When the connection is successful, the terminal should show a
-   MongoDB connection message and the server address:
-   MongoDB Connected: 127.0.0.1
-   Server running at http://localhost:5000
-API Base URL
+```
+
+### 📁 Folder Description
+
+- **config/** – Contains the MongoDB database connection configuration.
+- **controllers/** – Contains functions for creating, retrieving, updating, and deleting tasks.
+- **middleware/** – Handles application errors and requests to unavailable routes.
+- **models/** – Defines the structure and validation rules for task documents.
+- **routes/** – Defines API endpoints and connects them to controller functions.
+- **server.js** – Configures Express, connects the database, and starts the server.
+
+## ⚙️ Installation and Setup
+
+Follow these steps to run the project on your local computer.
+
+### 1. Clone the Repository
+
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
+```
+
+Navigate into the project folder:
+
+```bash
+cd Collaborative-TodoAPI
+```
+
+### 2. Install Dependencies
+
+Run the following command:
+
+```bash
+npm install
+```
+
+### 3. Configure Environment Variables
+
+Create a `.env` file in the main project folder.
+
+Add the following configuration:
+
+```env
+PORT=5000
+MONGO_URI=mongodb://127.0.0.1:27017/collaborative_todo
+```
+
+**Configuration details:**
+
+- `PORT=5000` – Sets the port number for the Express server.
+- `MONGO_URI` – Provides the MongoDB connection URL and database name.
+
+### 4. Start MongoDB
+
+Make sure MongoDB Community Server is installed and running on your computer.
+
+You can use MongoDB Compass to view and manage the database.
+
+### 5. Run the Application
+
+Start the development server:
+
+```bash
+npm run dev
+```
+
+If everything is configured correctly, the terminal should display:
+
+```text
+MongoDB Connected: 127.0.0.1
+Server running at http://localhost:5000
+```
+
+<details>
+<summary><strong>💡 Troubleshooting</strong></summary>
+
+- If MongoDB connection fails, check whether MongoDB is running.
+- If the server does not start, check whether the required dependencies are installed.
+- Make sure the `.env` file is located in the main project folder.
+- Check that port 5000 is not already being used by another application.
+
+</details>
+
+---
+
+## 🔗 API Documentation
+
+### Base URL
+
+```text
 http://localhost:5000/api/tasks
-Task Data Structure
+```
+
+### Available Endpoints
+
+| HTTP Method | Endpoint | Description |
+|---|---|---|
+| `POST` | `/api/tasks` | Create a new task |
+| `GET` | `/api/tasks` | Retrieve all tasks |
+| `GET` | `/api/tasks?completed=true` | Retrieve completed tasks |
+| `GET` | `/api/tasks?completed=false` | Retrieve incomplete tasks |
+| `GET` | `/api/tasks/:id` | Retrieve a single task |
+| `PATCH` | `/api/tasks/:id` | Update submitted task fields |
+| `PUT` | `/api/tasks/:id` | Update submitted task fields |
+| `DELETE` | `/api/tasks/:id` | Delete a task |
+
+### 📝 Task Data Structure
+
 Each task contains the following fields:
-  Field                   Type                    Description
-  _id                   ObjectId                Unique identifier
-generated by MongoDB
 
-  title                 String                  Required task title,
-trimmed, maximum 100
-characters
+| Field | Data Type | Description |
+|---|---|---|
+| `_id` | ObjectId | Unique task identifier generated by MongoDB |
+| `title` | String | Required task title, maximum 100 characters |
+| `description` | String | Optional task description |
+| `isCompleted` | Boolean | Task completion status; defaults to `false` |
+| `dueDate` | Date | Optional task due date |
+| `createdAt` | Date | Automatically records task creation time |
+| `updatedAt` | Date | Automatically records the latest update time |
 
-  description           String                  Optional task
-description
+---
 
-  isCompleted           Boolean                 Completion status;
-defaults to false
+## 🧪 API Request Examples
 
-  dueDate               Date                    Optional task due date
+The following examples demonstrate how to use the API with Postman.
 
-  createdAt             Date                    Automatically generated
-creation time
-updatedAt             Date                    Automatically updated
-modification time
-API Endpoints
-  Method   Endpoint                       Description
-  POST     /api/tasks                   Create a new task
-GET      /api/tasks                   Retrieve all tasks
-GET      /api/tasks?completed=true    Retrieve completed tasks
-GET      /api/tasks?completed=false   Retrieve incomplete tasks
-GET      /api/tasks/:id               Retrieve one task by ID
-PATCH    /api/tasks/:id               Update submitted task fields
-PUT      /api/tasks/:id               Update submitted task fields
-DELETE   /api/tasks/:id               Delete a task by ID
-Example: Create a Task
-Request
+### 1. Create a Task – POST
+
+**Request URL**
+
+```http
 POST http://localhost:5000/api/tasks
-Content-Type: application/json
-JSON body
+```
+
+**Request Body (JSON)**
+
+```json
 {
   "title": "Complete Web Development Assignment",
   "description": "Build and test the Collaborative To-Do REST API",
   "isCompleted": false
 }
-A successful creation returns HTTP 201 Created and the new task
-document.
-Example: Update a Task
-Request
+```
+
+**Expected Result:** `201 Created`
+
+### 2. Retrieve All Tasks – GET
+
+**Request URL**
+
+```http
+GET http://localhost:5000/api/tasks
+```
+
+**Expected Result:** `200 OK`
+
+Returns all available tasks from the database.
+
+### 3. Retrieve a Single Task – GET
+
+**Request URL**
+
+```http
+GET http://localhost:5000/api/tasks/TASK_ID
+```
+
+Replace `TASK_ID` with the actual task ID returned when creating a task.
+
+**Expected Result:** `200 OK`
+
+### 4. Update a Task – PATCH
+
+**Request URL**
+
+```http
 PATCH http://localhost:5000/api/tasks/TASK_ID
-Content-Type: application/json
-JSON body
+```
+
+**Request Body (JSON)**
+
+```json
 {
   "isCompleted": true
 }
-Replace TASK_ID with the _id returned when a task is created. In
-this implementation, PUT and PATCH use the same update controller and
-update the fields supplied in the request.
-Testing with Postman
-The API can be tested in Postman using the base URL
-http://localhost:5000/api/tasks.
+```
 
-The project testing checklist includes:
-1. Confirm MongoDB connection and server startup.
-2. Create a task using POST.
-3. Retrieve all tasks using GET.
-4. Retrieve one task using its ID.
-5. Test retrieval with an invalid task ID.
-6. Update a task using PATCH.
-7. Retrieve completed tasks using ?completed=true.
-8. Update a task using PUT.
-9. Delete a task using DELETE.
-10. Test deletion with an invalid task ID.
-11. Test the internal server error handler.
-12. Attempt to create a task without a title.
-Use the actual task ID returned by the POST request for requests that
-operate on a specific task. Perform the DELETE test after completing the
-other tests that need that task.
+**Expected Result:** `200 OK`
 
-The internal server error test uses a temporary /api/test-error route,
-if added to server.js for testing. Remove this test route before using
-or submitting the final application.
-Error Handling
-The application includes middleware for handling missing routes and
-request errors. It responds with appropriate HTTP status codes for
-invalid task IDs, missing tasks, validation errors, malformed JSON, and
-unexpected server errors.
+### 5. Delete a Task – DELETE
 
-Common responses include:
-- 200 OK -- Request completed successfully.
-- 201 Created -- Task created successfully.
-- 400 Bad Request -- Invalid ID or invalid request data.
-- 404 Not Found -- Requested route or task does not exist.
-- 500 Internal Server Error -- Unexpected server error.
-Database Verification
-The database name is collaborative_todo, and the collection name is
-tasks. MongoDB Compass can be used to view the stored task documents
-and verify that API operations change the database.
-Security and Configuration
-- Keep the .env file private.
-- Do not commit database credentials or environment files to a public
-  repository.
-- Make sure .env is included in .gitignore.
-- Use appropriate validation and error handling when accepting API
-  requests.
-Author
-Uchit Joshi
-License
-This project was developed for educational purposes as part of a Web
-Development assignment.
+**Request URL**
+
+```http
+DELETE http://localhost:5000/api/tasks/TASK_ID
+```
+
+**Expected Result:** `200 OK`
+
+The selected task is removed from the database.
+
+---
+
+## 🔍 Postman Testing
+
+Postman was used to test the API endpoints and verify whether the application handles different requests correctly.
+
+The following 12 tests were performed:
+
+| No. | Test Case | Expected Result |
+|---|---|---|
+| 1 | MongoDB Connected + Server Running | Successful connection |
+| 2 | POST – Create Task | 201 Created |
+| 3 | GET – All Tasks | 200 OK |
+| 4 | GET – Single Task | 200 OK |
+| 5 | GET – Invalid Task ID | 400 Bad Request |
+| 6 | PATCH – Update Task | 200 OK |
+| 7 | GET – Completed Tasks | 200 OK |
+| 8 | PUT – Update Task | 200 OK |
+| 9 | DELETE – Delete Task | 200 OK |
+| 10 | DELETE – Invalid Task ID | 400 Bad Request |
+| 11 | GET – Internal Server Error | 500 Internal Server Error |
+| 12 | POST – Missing Title | 400 Bad Request |
+
+**Note:** The internal server error test uses a temporary test route added specifically for testing. It should be removed from the final application.
+
+---
+
+## ⚠️ Error Handling
+
+The application uses centralized error-handling middleware to manage errors and return appropriate responses.
+
+| Status Code | Meaning | Example |
+|---|---|---|
+| `200` | OK | Task retrieved or updated successfully |
+| `201` | Created | New task created successfully |
+| `400` | Bad Request | Invalid task ID or missing required title |
+| `404` | Not Found | Requested task or route does not exist |
+| `500` | Internal Server Error | Unexpected server error |
+
+This approach helps provide clear responses when users send invalid requests or when unexpected errors occur.
+
+## 🗄️ Database Information
+
+The application uses MongoDB to store task information.
+
+| Database Detail | Value |
+|---|---|
+| Database Name | `collaborative_todo` |
+| Collection Name | `tasks` |
+| Database Type | NoSQL |
+| ODM | Mongoose |
+
+MongoDB Compass can be used to view the database, inspect task documents, and verify the stored information.
+
+## 🔐 Security and Configuration
+
+- Environment variables are stored in the `.env` file.
+- The `.env` file should not be uploaded to a public GitHub repository.
+- The `.gitignore` file should exclude `.env` and `node_modules/`.
+- Incoming task data is checked before database operations.
+- Error responses avoid exposing internal server details.
+
+## 🚀 Future Improvements
+
+The project can be extended with additional features, including:
+
+- User registration and login.
+- Authentication and authorization.
+- Assigning tasks to different users.
+- Task sharing and collaboration.
+- Task priority and category management.
+- Due-date reminders.
+- Pagination and search functionality.
+
+## 👨‍💻 Author
+
+**Uchit Joshi**
+
+Information Technology Student | Cybersecurity Enthusiast
+
+Developed as part of a Web Development assignment.
+
+---
+
+<p align="center">
+
+  **Built with ❤️ using Node.js, Express.js, and MongoDB**
+
+</p>
